@@ -166,6 +166,13 @@ export const Navbar = () => {
                           <p className="truncate text-xs text-neutral-500">{user.email}</p>
                         </div>
                         <Link
+                          href="/profile"
+                          onClick={() => setUserMenuOpen(false)}
+                          className="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50"
+                        >
+                          My Account
+                        </Link>
+                        <Link
                           href="/orders"
                           onClick={() => setUserMenuOpen(false)}
                           className="block px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50"

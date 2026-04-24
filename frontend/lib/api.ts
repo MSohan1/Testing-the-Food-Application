@@ -204,6 +204,13 @@ export const addressesApi = {
     const { data } = await api.post<BackendAddress>('/api/addresses', input);
     return adaptAddress(data);
   },
+  async remove(id: string): Promise<void> {
+    await api.delete(`/api/addresses/${id}`);
+  },
+  async setDefault(id: string): Promise<Address> {
+    const { data } = await api.patch<BackendAddress>(`/api/addresses/${id}/default`);
+    return adaptAddress(data);
+  },
 };
 
 // ── Orders API ─────────────────────────────────────────────

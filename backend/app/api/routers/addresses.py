@@ -54,3 +54,55 @@ async def create_address(
     await db.commit()
     await db.refresh(address)
     return address
+
+
+@router.delete("/{address_id}", status_code=204)
+async def delete_address(
+    address_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Delete a saved address."""
+    from fastapi import HTTPException
+    result = await db.execute(
+        select(Address).filter(Address.id == address_id, Address.user_id == current_user.id)
+    )
+    address = result.scalars().first()
+    if not address:
+        raise HTTPException(status_code=404, detail="Address not found")
+    
+    await db.delete(address)
+    await db.commit()
+
+
+@router.patch("/{address_id}/default", response_model=AddressResponse)
+async def set_default_address(
+    address_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Set an address as the default."""
+    from fastapi import HTTPException
+    
+    # Verify address exists
+    result = await db.execute(
+        select(Address).filter(Address.id == address_id, Address.user_id == current_user.id)
+    )
+    target = result.scalars().first()
+    if not target:
+        raise HTTPException(status_code=404, detail="Address not found")
+        
+    # Unset existing defaults
+    from sqlalchemy import update
+    await db.execute(
+        update(Address)
+        .where(Address.user_id == current_user.id)
+        .values(is_default=False)
+    )
+    
+    # Set new default
+    target.is_default = True
+    await db.commit()
+    await db.refresh(target)
+    
+    return target

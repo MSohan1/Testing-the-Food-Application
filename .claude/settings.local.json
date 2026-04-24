@@ -5,7 +5,10 @@
       "Bash(cd /d D:\\\\Sntigravity\\\\backend)",
       "Bash(venv/Scripts/python.exe -m alembic upgrade head)",
       "Bash(echo \"EXIT: $?\")",
-      "PowerShell($body = '{\"name\":\"Admin User\",\"email\":\"admin@propstudio.in\",\"phone\":\"9999999999\",\"password\":\"Admin@123\"}'; try { Invoke-RestMethod -Uri \"http://localhost:8000/api/auth/register\" -Method POST -ContentType \"application/json\" -Body $body } catch { $_.Exception.Response.StatusCode; $reader = [System.IO.StreamReader]::new\\($_.Exception.Response.GetResponseStream\\(\\)\\); $reader.ReadToEnd\\(\\) })"
+      "PowerShell($body = '{\"name\":\"Admin User\",\"email\":\"admin@propstudio.in\",\"phone\":\"9999999999\",\"password\":\"Admin@123\"}'; try { Invoke-RestMethod -Uri \"http://localhost:8000/api/auth/register\" -Method POST -ContentType \"application/json\" -Body $body } catch { $_.Exception.Response.StatusCode; $reader = [System.IO.StreamReader]::new\\($_.Exception.Response.GetResponseStream\\(\\)\\); $reader.ReadToEnd\\(\\) })",
+      "PowerShell(Write-Output \\(Get-Location\\).Path)",
+      "PowerShell(git log *)",
+      "PowerShell(git show 755d6fa -- backend/.env | Select-Object -First 20)"
     ]
   }
 }
